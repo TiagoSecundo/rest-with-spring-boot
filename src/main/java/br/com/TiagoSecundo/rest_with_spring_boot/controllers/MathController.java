@@ -18,17 +18,17 @@ public class MathController {
         return convertToDouble(numberOne) + convertToDouble(numberTwo);
     }
 
-    @RequestMapping("/sub/{numberOne}/{numberTwo}") // ao passar na função o programa entende que será recebido os parâmetros por query string, ou seja, /math/sum?numberOne=1&numberTwo=2
+    @RequestMapping("/sub/{numberOne}/{numberTwo}")
     public Double sub(@PathVariable("numberOne") String numberOne,
-                      @PathVariable("numberTwo") String numberTwo) // essa tag é responsavel por mapear os parâmetros recebidos na URL para as variáveis do método
+                      @PathVariable("numberTwo") String numberTwo)
             throws Exception{
         if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Please set a numeric value!");
         return convertToDouble(numberOne) - convertToDouble(numberTwo);
     }
 
-    @RequestMapping("/avg/{numberOne}/{numberTwo}") // ao passar na função o programa entende que será recebido os parâmetros por query string, ou seja, /math/sum?numberOne=1&numberTwo=2
+    @RequestMapping("/avg/{numberOne}/{numberTwo}")
     public Double avg(@PathVariable("numberOne") String numberOne,
-                      @PathVariable("numberTwo") String numberTwo) // essa tag é responsavel por mapear os parâmetros recebidos na URL para as variáveis do método
+                      @PathVariable("numberTwo") String numberTwo)
             throws Exception{
         if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Please set a numeric value!");
         return convertToDouble(numberOne) + convertToDouble(numberTwo) /2;
@@ -36,21 +36,29 @@ public class MathController {
 
     @RequestMapping("/div/{numberOne}/{numberTwo}")
     public Double div(@PathVariable("numberOne") String numberOne,
-                      @PathVariable("numberTwo") String numberTwo) // essa tag é responsavel por mapear os parâmetros recebidos na URL para as variáveis do método
+                      @PathVariable("numberTwo") String numberTwo)
             throws Exception{
         if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Please set a numeric value!");
         return convertToDouble(numberOne) / convertToDouble(numberTwo);
     }
 
+    @RequestMapping("/mult/{numberOne}/{numberTwo}")
+    public Double mult(@PathVariable("numberOne") String numberOne,
+                      @PathVariable("numberTwo") String numberTwo)
+            throws Exception{
+        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Please set a numeric value!");
+        return convertToDouble(numberOne) * convertToDouble(numberTwo);
+    }
+
     @RequestMapping("/sqrt/{numberOne}")
-    public Double sqrt(@PathVariable("numberOne") String numberOne) // essa tag é responsavel por mapear os parâmetros recebidos na URL para as variáveis do método
+    public Double sqrt(@PathVariable("numberOne") String numberOne)
             throws Exception{
         if (!isNumeric(numberOne)) throw new UnsupportedMathOperationException("Please set a numeric value!");
         return Math.sqrt(convertToDouble(numberOne));
     }
 
     private Double convertToDouble(String strNumber) throws IllegalAccessException {
-        if (strNumber == null || strNumber.isEmpty()) throw new UnsupportedMathOperationException("Please set a numeric value!"); // lança uma exceção personalizada caso a string seja nula ou vazia
+        if (strNumber == null || strNumber.isEmpty()) throw new UnsupportedMathOperationException("Please set a numeric value!");
         String number = strNumber.replace(",", ".");
         return Double.parseDouble(number); // converte a string para um número do tipo Double, considerando o ponto como separador decimal
     }
