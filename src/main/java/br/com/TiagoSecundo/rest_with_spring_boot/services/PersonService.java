@@ -4,6 +4,7 @@ import br.com.TiagoSecundo.rest_with_spring_boot.exception.ResourceNotFoundExcep
 import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 import br.com.TiagoSecundo.rest_with_spring_boot.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -51,13 +52,13 @@ public class PersonService {
         return repository.save(person);
     }
 
-    public void delete(@PathVariable("id") Long id){
+    public ResponseEntity<?> delete(@PathVariable("id") Long id){
         logger.info("Deleting one person");
 
         Person entity = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("No records found for this Id"));
         repository.delete(entity);
-
+        return ResponseEntity.noContent().build();
     }
 
 }
