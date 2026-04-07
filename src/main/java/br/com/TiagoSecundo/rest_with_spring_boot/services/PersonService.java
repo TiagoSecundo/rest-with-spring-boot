@@ -3,10 +3,12 @@ package br.com.TiagoSecundo.rest_with_spring_boot.services;
 import br.com.TiagoSecundo.rest_with_spring_boot.exception.ResourceNotFoundException;
 import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 import br.com.TiagoSecundo.rest_with_spring_boot.repository.PersonRepository;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
+
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
@@ -16,7 +18,7 @@ import java.util.logging.Logger;
 public class PersonService {
 
     private final AtomicLong counter = new AtomicLong();
-    private Logger logger = Logger.getLogger(PersonService.class.getName());
+    private org.slf4j.Logger logger = LoggerFactory.getLogger(PersonService.class.getName());
 
     @Autowired
     PersonRepository repository;

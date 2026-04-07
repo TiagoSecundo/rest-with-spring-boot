@@ -13,3 +13,8 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQL8Dialect
     show_sql: false
+    open-in-view: false
+logging:
+  level:
+    #root: WARN
+    br.com.TiagoSecundo: WARN
