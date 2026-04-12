@@ -4,7 +4,11 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
 
-
+/* O repository model serve para representar a entidade do banco de dados, ou seja, a tabela. Ele é utilizado para mapear os dados do banco de dados para objetos Java
+e vice-versa. O repository model é anotado com @Entity para indicar que é uma entidade JPA e @Table para especificar o nome da tabela no banco de dados.
+Cada atributo da classe representa uma coluna da tabela, e as anotações @Id e @GeneratedValue são usadas para indicar a chave primária e a estratégia de
+geração de valores, respectivamente.
+* */
 @Entity
 @Table(name = "person")
 public class Person implements Serializable {

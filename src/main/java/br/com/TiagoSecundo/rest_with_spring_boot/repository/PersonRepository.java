@@ -3,4 +3,10 @@ package br.com.TiagoSecundo.rest_with_spring_boot.repository;
 import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+/*classe repository serve para fazer a comunicação com o banco de dados, ela é responsável por acessar os dados e realizar as operações de
+CRUD (Create, Read, Update, Delete) no banco de dados. Ela é uma interface que estende a interface JpaRepository,
+que é uma interface do Spring Data JPA que fornece métodos para realizar operações de CRUD e consultas no banco de dados.
+A interface JpaRepository é parametrizada com a classe Person e o tipo do ID (Long), o que significa que ela irá trabalhar com a entidade Person e o ID
+do tipo Long. Com isso, podemos usar os métodos fornecidos pela interface JpaRepository para realizar operações no banco de dados sem precisar escrever
+código SQL diretamente. */
 public interface PersonRepository extends JpaRepository<Person, Long> {}

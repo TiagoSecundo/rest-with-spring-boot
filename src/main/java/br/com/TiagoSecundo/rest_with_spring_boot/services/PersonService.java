@@ -1,5 +1,6 @@
 package br.com.TiagoSecundo.rest_with_spring_boot.services;
 
+import br.com.TiagoSecundo.rest_with_spring_boot.data.dto.PersonDTO;
 import br.com.TiagoSecundo.rest_with_spring_boot.exception.ResourceNotFoundException;
 import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 import br.com.TiagoSecundo.rest_with_spring_boot.repository.PersonRepository;
@@ -14,6 +15,9 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Logger;
 
+import static br.com.TiagoSecundo.rest_with_spring_boot.mapper.ObjectMapper.parseListObject;
+import static br.com.TiagoSecundo.rest_with_spring_boot.mapper.ObjectMapper.parseObject;
+
 @Service // estar disponivel onde será feita a injeção de dependência
 public class PersonService {
 
@@ -23,36 +27,34 @@ public class PersonService {
     @Autowired
     PersonRepository repository;
 
-    public List <Person> findAll(){
+    public List <PersonDTO> findAll(){
         logger.info("Finding all people!");
-        return repository.findAll();
+        return parseListObject(repository.findAll(), PersonDTO.class);    }
+
+    public PersonDTO findById(Long id) {
+        logger.info("Finding one Person!");
+
+        var entity = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
+        return parseObject(entity, PersonDTO.class);
     }
 
-    public Person findById(Long id){
-        logger.info("Finding one person!");
-
-        return repository.findById(id).orElseThrow(()
-                -> new ResourceNotFoundException("No records found for this Id"));
-    }
-
-    public Person create(Person person) { //por enquanto vou mockar, depois concerto
+    public PersonDTO create(PersonDTO person) { //por enquanto vou mockar, depois concerto
         logger.info("Creating one person!");
-        return repository.save(person);
-    }
+        var entity = parseObject(person, Person.class);
+        return parseObject(repository.save(entity), PersonDTO.class);    }
 
-    public Person update(Person person) {
+    public PersonDTO update(PersonDTO person) {
         logger.info("Updating one person!");
 
-        Person entity = repository.findById(person.getId()).orElseThrow(()
-                -> new ResourceNotFoundException("No records found for this Id"));
-        entity.setId(counter.incrementAndGet());
+        Person entity = repository.findById(person.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
         entity.setFirstName(person.getFirstName());
         entity.setLastName(person.getLastName());
         entity.setAddress(person.getAddress());
         entity.setGender(person.getGender());
 
-        return repository.save(person);
-    }
+        return parseObject(repository.save(entity), PersonDTO.class);    }
 
     public ResponseEntity<?> delete(@PathVariable("id") Long id){
         logger.info("Deleting one person");
