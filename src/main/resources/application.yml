@@ -18,3 +18,8 @@ logging:
   level:
     #root: WARN
     br.com.TiagoSecundo: WARN
+sping-doc:
+  paths-to-match: /api/**/v1/**
+  swagger-ui:
+    paths:
+      use-root-path: true

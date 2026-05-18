@@ -2,20 +2,26 @@ package br.com.TiagoSecundo.rest_with_spring_boot.controllers;
 
 
 import br.com.TiagoSecundo.rest_with_spring_boot.data.dto.PersonDTO;
-import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 import br.com.TiagoSecundo.rest_with_spring_boot.services.PersonService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.awt.*;
-import java.util.Date;
 import java.util.List;
 
 
 @RestController // export os endpoints da API
 @RequestMapping("/api/person/v1")
-public class PersonController {
+@Tag(name = "people", description = "Endpoints for managing people")
+public class PersonController implements br.com.TiagoSecundo.rest_with_spring_boot.controllers.docs.PersonControllerDoc {
 
     @Autowired
     private PersonService service;
@@ -24,6 +30,7 @@ public class PersonController {
             MediaType.APPLICATION_JSON_VALUE,
             MediaType.APPLICATION_XML_VALUE,
             MediaType.APPLICATION_YAML_VALUE})
+    @Override
     public List <PersonDTO> findAll(){
 
         return service.findAll();
@@ -31,11 +38,12 @@ public class PersonController {
 
 
     @GetMapping(value = "/{id}",
-        produces = {
-            MediaType.APPLICATION_JSON_VALUE,
-            MediaType.APPLICATION_XML_VALUE,
-            MediaType.APPLICATION_YAML_VALUE}
+            produces = {
+                    MediaType.APPLICATION_JSON_VALUE,
+                    MediaType.APPLICATION_XML_VALUE,
+                    MediaType.APPLICATION_YAML_VALUE}
     )
+    @Override
     public PersonDTO findById(@PathVariable("id") Long id){
 
         return service.findById(id);
@@ -51,6 +59,7 @@ public class PersonController {
                     MediaType.APPLICATION_XML_VALUE,
                     MediaType.APPLICATION_YAML_VALUE}
     )
+    @Override
     public PersonDTO create(@RequestBody PersonDTO person){
         return service.create(person);
     }
@@ -65,14 +74,17 @@ public class PersonController {
                     MediaType.APPLICATION_XML_VALUE,
                     MediaType.APPLICATION_YAML_VALUE}
     )
+    @Override
     public PersonDTO update(@RequestBody PersonDTO person){
 
         return service.update(person);
     }
 
     @DeleteMapping(value = "/{id}")
-    public void delete(@PathVariable("id") Long id){
+    @Override
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
