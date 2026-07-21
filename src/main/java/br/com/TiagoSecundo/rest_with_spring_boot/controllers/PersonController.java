@@ -1,13 +1,9 @@
 package br.com.TiagoSecundo.rest_with_spring_boot.controllers;
 
 
+import br.com.TiagoSecundo.rest_with_spring_boot.controllers.docs.PersonControllerDoc;
 import br.com.TiagoSecundo.rest_with_spring_boot.data.dto.PersonDTO;
 import br.com.TiagoSecundo.rest_with_spring_boot.services.PersonService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.media.ArraySchema;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -21,7 +17,7 @@ import java.util.List;
 @RestController // export os endpoints da API
 @RequestMapping("/api/person/v1")
 @Tag(name = "people", description = "Endpoints for managing people")
-public class PersonController implements br.com.TiagoSecundo.rest_with_spring_boot.controllers.docs.PersonControllerDoc {
+public class PersonController implements PersonControllerDoc {
 
     @Autowired
     private PersonService service;
@@ -61,6 +57,7 @@ public class PersonController implements br.com.TiagoSecundo.rest_with_spring_bo
     )
     @Override
     public PersonDTO create(@RequestBody PersonDTO person){
+
         return service.create(person);
     }
 

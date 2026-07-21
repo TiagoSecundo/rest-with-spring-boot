@@ -4,7 +4,7 @@ import br.com.TiagoSecundo.rest_with_spring_boot.data.dto.PersonDTO;
 import br.com.TiagoSecundo.rest_with_spring_boot.exception.RequiredObjectIsNullException;
 import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 import br.com.TiagoSecundo.rest_with_spring_boot.repository.PersonRepository;
-import br.com.TiagoSecundo.rest_with_spring_boot.unitetest.mapper.mocks.MockPerson;
+import br.com.TiagoSecundo.rest_with_spring_boot.unittest.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -13,9 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.beans.factory.annotation.Autowired;
 
-import java.security.Provider;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;

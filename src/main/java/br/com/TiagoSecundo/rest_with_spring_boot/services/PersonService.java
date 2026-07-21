@@ -46,10 +46,9 @@ public class PersonService {
         return dto;
     }
 
-    public PersonDTO create(PersonDTO person) { //por enquanto vou mockar, depois concerto
+    public PersonDTO create(PersonDTO person) {
        if (person == null) throw new RequiredObjectIsNullException();
-
-        logger.info("Creating one person!");
+       logger.info("Creating one person!");
         var entity = parseObject(person, Person.class);
         var dto = parseObject(repository.save(entity), PersonDTO.class);
         addHateoasLinks(dto);
@@ -58,7 +57,6 @@ public class PersonService {
 
     public PersonDTO update(PersonDTO person) {
         if (person == null) throw new RequiredObjectIsNullException();
-
         logger.info("Updating one person!");
 
         Person entity = repository.findById(person.getId())

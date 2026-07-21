@@ -1,4 +1,4 @@
-package br.com.TiagoSecundo.rest_with_spring_boot.unitetest.mapper.mocks;
+package br.com.TiagoSecundo.rest_with_spring_boot.unittest.mapper.mocks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,10 +8,12 @@ import br.com.TiagoSecundo.rest_with_spring_boot.model.Person;
 
 public class MockPerson {
     public Person mockEntity() {
+
         return mockEntity(0);
     }
 
     public PersonDTO mockDTO() {
+
         return mockDTO(0);
     }
 

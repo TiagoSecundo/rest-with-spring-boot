@@ -12,7 +12,6 @@ public class PersonDTO extends RepresentationModel<PersonDTO> implements Seriali
 
 
     private Long id;
-
     private String firstName;
     private String lastName;
     private String address;
