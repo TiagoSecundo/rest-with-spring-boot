@@ -1,6 +1,7 @@
 package br.com.TiagoSecundo.rest_with_spring_boot.services;
 
 import br.com.TiagoSecundo.rest_with_spring_boot.controllers.BookController;
+import br.com.TiagoSecundo.rest_with_spring_boot.controllers.PersonController;
 import br.com.TiagoSecundo.rest_with_spring_boot.data.dto.BookDTO;
 import br.com.TiagoSecundo.rest_with_spring_boot.exception.RequiredObjectIsNullException;
 import br.com.TiagoSecundo.rest_with_spring_boot.exception.ResourceNotFoundException;
@@ -8,6 +9,12 @@ import br.com.TiagoSecundo.rest_with_spring_boot.model.Book;
 import br.com.TiagoSecundo.rest_with_spring_boot.repository.BookRepository;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PagedResourcesAssembler;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.Link;
+import org.springframework.hateoas.PagedModel;
+import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,12 +31,27 @@ public class BookService {
     @Autowired
     BookRepository repository;
 
-    public List<BookDTO> findAll() {
+    @Autowired
+    PagedResourcesAssembler<BookDTO> pagedResourcesAssembler;
+
+    public PagedModel<EntityModel<BookDTO>> findAll (Pageable pageable)
+    {
         logger.info("Finding all books");
 
-        var books = parseListObject(repository.findAll(), BookDTO.class);
-        books.forEach(this::addHateoasLinks);
-        return books;
+        var book = repository.findAll(pageable);
+
+        var bookWithLinks = book.map(book1 -> {
+            var dto = parseObject(book, BookDTO.class);
+            return dto;
+        });
+
+        Link findAllLink = WebMvcLinkBuilder.linkTo(
+                WebMvcLinkBuilder.methodOn(BookController.class)
+                        .findAll(pageable.getPageNumber(), pageable.getPageSize(),
+                                String.valueOf(pageable.getSort()))
+        ).withSelfRel();
+
+        return pagedResourcesAssembler.toModel(bookWithLinks, findAllLink);
     }
 
     public BookDTO findById (long id){
@@ -78,7 +100,7 @@ public class BookService {
 
     private void addHateoasLinks(BookDTO dto) {
         dto.add(linkTo(methodOn(BookController.class).findById(dto.getId())).withSelfRel().withType("GET"));
-        dto.add(linkTo(methodOn(BookController.class).findAll()).withRel("findAll").withType("GET"));
+        dto.add(linkTo(methodOn(BookController.class).findAll(1,12,"asc")).withRel("findAll").withType("GET"));
         dto.add(linkTo(methodOn(BookController.class).create(dto)).withRel("create").withType("POST"));
         dto.add(linkTo(methodOn(BookController.class).update(dto)).withRel("update").withType("PUT"));
         dto.add(linkTo(methodOn(BookController.class).delete(dto.getId())).withRel("delete").withType("DELETE"));
