@@ -48,7 +48,7 @@ public class PersonService {
                             String.valueOf(pageable.getSort()))
         ).withSelfRel();
 
-        return  assembler.toModel(peopleWithLinks);
+        return  assembler.toModel(peopleWithLinks, findAllLink);
     }
 
     public PagedModel<EntityModel<PersonDTO>> findByName(String firstName, Pageable pageable){
@@ -68,7 +68,7 @@ public class PersonService {
                         String.valueOf(pageable.getSort()))
         ).withSelfRel();
 
-        return assembler.toModel(peopleWithLinks);
+        return assembler.toModel(peopleWithLinks, findAllLink);
     }
 
     public PersonDTO findById(Long id) {
