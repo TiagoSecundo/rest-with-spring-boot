@@ -1,8 +1,9 @@
-package br.com.erudio.integrationtests.controllers.withjson;
+package br.com.TiagoSecundo.rest_with_spring_boot.integrationtests.controllers.withjson;
 
-import br.com.erudio.config.TestConfigs;
-import br.com.erudio.integrationtests.dto.PersonDTO;
-import br.com.erudio.integrationtests.testcontainers.AbstractIntegrationTest;
+
+import br.com.TiagoSecundo.rest_with_spring_boot.config.TestConfig;
+import br.com.TiagoSecundo.rest_with_spring_boot.integrationtests.dto.PersonDTO;
+import br.com.TiagoSecundo.rest_with_spring_boot.integrationtests.testcontainer.AbstractIntegrationTest;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -45,9 +46,9 @@ class PersonControllerJsonTest extends AbstractIntegrationTest {
         mockPerson();
 
         specification = new RequestSpecBuilder()
-            .addHeader(TestConfigs.HEADER_PARAM_ORIGIN, TestConfigs.ORIGIN_ERUDIO)
+            .addHeader(TestConfig.HEADER_PARAM_ORIGIN, TestConfig.ORIGIN_ERUDIO)
             .setBasePath("/api/person/v1")
-            .setPort(TestConfigs.SERVER_PORT)
+            .setPort(TestConfig.SERVER_PORT)
                 .addFilter(new RequestLoggingFilter(LogDetail.ALL))
                 .addFilter(new ResponseLoggingFilter(LogDetail.ALL))
             .build();

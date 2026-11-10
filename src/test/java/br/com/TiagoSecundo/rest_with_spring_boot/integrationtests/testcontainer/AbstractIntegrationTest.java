@@ -22,9 +22,9 @@ public class AbstractIntegrationTest {
 
         private static Map<String, String> createConnectionConfiguration(){
             return Map.of(
-                    "spring:datasource.url", mySQLContainer.getJdbcUrl(),
-                    "spring:datasource.username", mySQLContainer.getUsername(),
-                    "spring:datasource.password", mySQLContainer.getPassword()
+                    "spring.datasource.url", mySQLContainer.getJdbcUrl(),
+                    "spring.datasource.username", mySQLContainer.getUsername(),
+                    "spring.datasource.password", mySQLContainer.getPassword()
             );
         }
 

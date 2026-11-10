@@ -14,7 +14,7 @@ class SwaggerIntegrationTest extends AbstractIntegrationTest {
 	@Test
 	void shouldDisplaySwaggerUIPage() {
 	 	var content = given().basePath("/swagger-ui/index.html")
-				.port(TestConfig.server)
+				.port(TestConfig.SERVER_PORT)
 				.when()
 				.get()
 				.then()

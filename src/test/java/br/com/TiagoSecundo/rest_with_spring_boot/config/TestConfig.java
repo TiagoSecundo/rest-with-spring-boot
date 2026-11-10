@@ -1,7 +1,7 @@
 package br.com.TiagoSecundo.rest_with_spring_boot.config;
 
 public interface TestConfig {
-    int server = 8888;
+    int SERVER_PORT = 8888;
     String HEADER_PARAM_AUTHORIZATION = "Authorization";
     String HEADER_PARAM_ORIGIN = "Origin";
 
