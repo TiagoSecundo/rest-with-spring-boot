@@ -1,5 +1,6 @@
 package br.com.TiagoSecundo.rest_with_spring_boot.services;
 
+import br.com.TiagoSecundo.rest_with_spring_boot.controllers.BookController;
 import br.com.TiagoSecundo.rest_with_spring_boot.controllers.PersonController;
 import br.com.TiagoSecundo.rest_with_spring_boot.data.dto.PersonDTO;
 import br.com.TiagoSecundo.rest_with_spring_boot.exception.RequiredObjectIsNullException;
@@ -65,7 +66,7 @@ public class PersonService {
         Link findAllLink = WebMvcLinkBuilder.linkTo(
                 WebMvcLinkBuilder.methodOn(PersonController.class)
                         .findAll(pageable.getPageNumber(), pageable.getPageSize(),
-                        String.valueOf(pageable.getSort()))
+                                String.valueOf(pageable.getSort()))
         ).withSelfRel();
 
         return assembler.toModel(peopleWithLinks, findAllLink);
